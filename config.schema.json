@@ -1,0 +1,79 @@
+{
+  "schema": {
+    "type": "object",
+    "properties": {
+      "opening_alert_minutes": {
+        "type": "integer",
+        "title": "Alert when a window/door stays open (minutes)",
+        "default": 30,
+        "minimum": 5,
+        "maximum": 1440,
+        "description": "Flag a contact sensor that stays open longer than this."
+      },
+      "away_alert_minutes": {
+        "type": "integer",
+        "title": "Alert when lights stay on while away (minutes)",
+        "default": 30,
+        "minimum": 5,
+        "maximum": 1440,
+        "description": "Flag lights left on while the hub reports nobody home."
+      },
+      "energy_alert_percent": {
+        "type": "integer",
+        "title": "Energy spike threshold (%)",
+        "default": 50,
+        "minimum": 5,
+        "maximum": 500,
+        "description": "Flag a meter whose consumption today is this far above its recent daily median."
+      },
+      "quiet_time": {
+        "type": "string",
+        "title": "No-movement check time",
+        "default": "10:00",
+        "description": "Local HH:MM after which no movement at home is flagged when someone is home. Leave empty to turn this check off."
+      },
+      "suggestion_days": {
+        "type": "integer",
+        "title": "Days before a routine suggestion",
+        "default": 3,
+        "minimum": 2,
+        "maximum": 14,
+        "advanced": true,
+        "description": "How many recent days a device must be switched on at the same hour before suggesting an automation."
+      },
+      "baseline_days": {
+        "type": "integer",
+        "title": "Days needed for an energy baseline",
+        "default": 3,
+        "minimum": 1,
+        "maximum": 7,
+        "advanced": true,
+        "description": "Minimum completed days before energy comparisons start."
+      },
+      "retention_days": {
+        "type": "integer",
+        "title": "Days of history to keep",
+        "default": 14,
+        "minimum": 7,
+        "maximum": 60,
+        "advanced": true
+      },
+      "interval_seconds": {
+        "type": "integer",
+        "title": "Check interval (seconds)",
+        "default": 60,
+        "minimum": 15,
+        "maximum": 3600,
+        "advanced": true
+      },
+      "timezone": {
+        "type": "string",
+        "title": "Timezone",
+        "placeholder": "Europe/Rome",
+        "advanced": true,
+        "description": "IANA timezone used for daily boundaries. Leave empty for the hub's timezone."
+      }
+    },
+    "required": []
+  }
+}

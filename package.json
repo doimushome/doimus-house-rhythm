@@ -1,0 +1,24 @@
+{
+  "name": "doimus-house-rhythm",
+  "version": "0.1.1",
+  "description": "Local pattern-watch intelligence: learns the home's daily rhythm and flags anomalies without controlling anything",
+  "license": "MIT",
+  "main": "index.js",
+  "doimus": {
+    "type": "native",
+    "permissions": [
+      "devices:read",
+      "devices:virtual"
+    ],
+    "test_action": "testConfig"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doimushome/doimus-house-rhythm.git"
+  },
+  "bugs": "https://github.com/doimushome/doimus-house-rhythm/issues",
+  "homepage": "https://github.com/doimushome/doimus-house-rhythm#readme"
+}
