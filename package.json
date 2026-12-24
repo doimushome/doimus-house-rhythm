@@ -1,6 +1,6 @@
 {
   "name": "doimus-house-rhythm",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Local pattern-watch intelligence: learns the home's daily rhythm and flags anomalies without controlling anything",
   "license": "MIT",
   "main": "index.js",

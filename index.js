@@ -292,10 +292,10 @@ function evaluateContacts(current, now) {
   return warnings;
 }
 
-function evaluateLights(current, now, active) {
+function evaluateLights(current, now) {
   const warnings = [];
   const homeCount = peopleHome(current);
-  if (!active || homeCount !== 0) {
+  if (homeCount !== 0) {
     if (current.litSince.size) current.litSince.clear();
     return warnings;
   }
@@ -373,7 +373,7 @@ function evaluateMotion(current, day, local) {
   return warnings;
 }
 
-function suggestionsFor(current, local) {
+function suggestionsFor(current) {
   const dates = Object.keys(current.store.days).sort().slice(-7);
   const perDevice = new Map();
   for (const date of dates) {
@@ -421,11 +421,11 @@ function evaluate(current) {
   const warnings = [];
   if (current.enabled) {
     warnings.push(...evaluateContacts(current, now));
-    warnings.push(...evaluateLights(current, now, true));
+    warnings.push(...evaluateLights(current, now));
     warnings.push(...evaluateEnergy(current, day, local.date));
     warnings.push(...evaluateMotion(current, day, local));
   }
-  const suggestions = current.enabled ? suggestionsFor(current, local) : [];
+  const suggestions = current.enabled ? suggestionsFor(current) : [];
 
   const energyTotal = Object.values(day.energy).reduce(
     (total, value) => total + (Number.isFinite(value) ? value : 0),
@@ -462,7 +462,6 @@ function evaluate(current) {
     first_motion: day.firstMotion || "—",
     energy_today: energyToday,
     details,
-    insights: details,
   };
   current.api.updateDeviceState(STATUS_ID, patch);
   if (subtitle !== current.subtitle) {
@@ -508,7 +507,6 @@ function initialState() {
     first_motion: "—",
     energy_today: "",
     details: "No warnings yet. Insights will appear here as the history builds.",
-    insights: "No warnings yet. Insights will appear here as the history builds.",
   };
 }
 
@@ -642,9 +640,5 @@ function __tick() {
 function __setNow(fn) {
   clockOverride = fn || null;
 }
-function __status() {
-  if (!state) return null;
-  return { mirrored: state.mirror.size, enabled: state.enabled };
-}
 
-module.exports = { start, setConfig, stop, __tick, __setNow, __status };
+module.exports = { start, setConfig, stop, __tick, __setNow };
