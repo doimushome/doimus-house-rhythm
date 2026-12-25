@@ -71,13 +71,7 @@ function writeStore(current) {
   try {
     fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
     const tmp = `${file}.tmp`;
-    const payload = {
-      enabled: current.enabled,
-      days: current.store.days,
-      meters: current.store.meters,
-      openSince: current.store.openSince,
-    };
-    fs.writeFileSync(tmp, JSON.stringify(payload), { mode: 0o600 });
+    fs.writeFileSync(tmp, JSON.stringify({ ...current.store, enabled: current.enabled }), { mode: 0o600 });
     fs.renameSync(tmp, file);
     current.dirty = false;
   } catch (error) {
@@ -180,14 +174,13 @@ function noteMirror(current, device) {
   if (!id || id === STATUS_ID) return null;
   let entry = current.mirror.get(id);
   if (!entry) {
-    entry = { id, name: "", type: "", room: "", capabilities: [], state: {}, virtual: false, kind: "", energyRole: "" };
+    entry = { id, name: "", type: "", room: "", capabilities: [], state: {}, virtual: false, energyRole: "" };
     current.mirror.set(id, entry);
   }
   if (device.name !== undefined) entry.name = String(device.name);
   if (device.type !== undefined) entry.type = String(device.type);
   if (typeof device.room === "string") entry.room = device.room.trim();
   if (device.metadata && device.metadata.virtual !== undefined) entry.virtual = Boolean(device.metadata.virtual);
-  if (device.metadata && device.metadata.kind !== undefined) entry.kind = String(device.metadata.kind);
   if (device.metadata && device.metadata.energy_role !== undefined) entry.energyRole = String(device.metadata.energy_role);
   if (Array.isArray(device.capabilities)) entry.capabilities = device.capabilities.slice();
   if (device.state && typeof device.state === "object") {
@@ -414,18 +407,16 @@ function evaluate(current) {
   const day = dayRecord(current.store, local.date);
   pruneDays(current.store, local.date, current.cfg.retentionDays);
 
+  const warnings = [];
+  let suggestions = [];
   if (current.enabled) {
     updateEnergy(current, day, local.date);
-  }
-
-  const warnings = [];
-  if (current.enabled) {
     warnings.push(...evaluateContacts(current, now));
     warnings.push(...evaluateLights(current, now));
     warnings.push(...evaluateEnergy(current, day, local.date));
     warnings.push(...evaluateMotion(current, day, local));
+    suggestions = suggestionsFor(current);
   }
-  const suggestions = current.enabled ? suggestionsFor(current) : [];
 
   const energyTotal = Object.values(day.energy).reduce(
     (total, value) => total + (Number.isFinite(value) ? value : 0),
